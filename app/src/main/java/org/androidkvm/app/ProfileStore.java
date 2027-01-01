@@ -73,6 +73,7 @@ final class ProfileStore {
 
     synchronized void save(String type, String address, String user, String pin, String password) throws Exception {
         List<Profile> profiles = list();
+        int position = profiles.size();
         String id = UUID.randomUUID().toString();
         String wolMac = "", wolGpioChannel = "";
         for (int n = 0; n < profiles.size(); n++) {
@@ -81,6 +82,7 @@ final class ProfileStore {
                 id = existing.id;
                 wolMac = existing.wolMac;
                 wolGpioChannel = existing.wolGpioChannel;
+                position = n;
                 profiles.remove(n);
                 break;
             }
@@ -91,7 +93,7 @@ final class ProfileStore {
         String iv = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP);
         String encrypted = Base64.encodeToString(
                 cipher.doFinal(password.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
-        profiles.add(0, new Profile(id, type, address, user, pin, iv, encrypted,
+        profiles.add(position, new Profile(id, type, address, user, pin, iv, encrypted,
                 wolMac, wolGpioChannel));
         write(profiles);
     }

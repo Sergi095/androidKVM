@@ -16,8 +16,8 @@ android {
         applicationId 'org.androidkvm.app'
         minSdk 26
         targetSdk 37
-        versionCode 37
-        versionName '0.2.11'
+        versionCode 38
+        versionName '0.2.12'
     }
 
     dependenciesInfo {
